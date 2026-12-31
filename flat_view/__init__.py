@@ -84,7 +84,9 @@ class Flat(FileSystem):
 		# open file://directory/file.txt, not example://directory/file.txt
 		url = self.scheme + path
 		final_component = basename(url)
-		if _SEPARATOR in final_component:
+		# Files directly in the viewed folder have no separator in their name.
+		if _SEPARATOR in final_component or \
+				os.path.isfile(as_human_readable(to_file_url(path))):
 			return to_file_url(path)
 		return url
 	@cached
